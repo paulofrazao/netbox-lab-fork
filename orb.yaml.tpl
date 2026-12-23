@@ -37,6 +37,7 @@ orb:
         config:
           defaults:
             site: cloud-lab
+            role: Router
         scope:
 %{ if enable_c8kv ~}
           - driver: ios
