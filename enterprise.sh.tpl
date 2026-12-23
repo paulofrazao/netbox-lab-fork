@@ -37,8 +37,14 @@ cat << 'EOF' > config.yaml
 ${config_yaml}
 EOF
 
+# if the tarball came with an air gap bundle use it, otherwise every container image gets pulled
+# through the same slow cloudflare edges
+airgap_args=()
+if [ -f netbox-enterprise.airgap ]; then airgap_args=(--airgap-bundle netbox-enterprise.airgap); fi
+
 ./netbox-enterprise install \
   --license license.yaml \
+  "$${airgap_args[@]}" \
   --admin-console-password ${enterprise_console_password} \
   --config-values config.yaml \
 %{ if proxy_url != "" ~}
