@@ -145,6 +145,12 @@ variable "enterprise_license_id" {
   }
 }
 
+variable "installer_bucket" {
+  type        = string
+  default     = ""
+  description = "Name of an existing S3 bucket to cache the NetBox Enterprise installer in, so it survives a destroy. Empty uses the lab's own bucket."
+}
+
 variable "nbl_registry_token" {
   type      = string
   sensitive = true

@@ -71,6 +71,7 @@ https://helm.sh/docs/intro/install/#from-apt-debianubuntu
 1. edit your `terraform.tfvars` file
    1. enable the components you're looking to test or demo by setting them to `true`
    1. for netbox enteprise add your license id.
+   1. optional: set `installer_bucket` to the name of an existing (private) s3 bucket to keep the netbox enterprise installer cached between builds. the first build fills it, later ones reuse it, and `destroy` leaves it alone. delete `netbox-enterprise.tgz` from it to pick up a new release.
 
 1. run a `plan` to check for errors
    ```

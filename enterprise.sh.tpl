@@ -21,14 +21,14 @@ until curl -s -o /dev/null https://app.enterprise.netboxlabs.com; do sleep 5; do
 %{ endif ~}
 
 # install netbox enterprise
-# use a cached installer from the lab bucket if there is one -- the direct download can crawl
-# on some cloudflare edges. the bundle embeds the license and a release, so to pick up a new
-# release delete s3://<bucket>/netbox-enterprise.tgz before the next build
-if ! aws s3 cp "s3://${bucket}/netbox-enterprise.tgz" netbox-enterprise.tgz --only-show-errors; then
+# use a cached installer from s3 if there is one -- the direct download can crawl on some
+# cloudflare edges. set installer_bucket to keep the cache across destroys. the bundle embeds the
+# license and a release, so to pick up a new one delete s3://<bucket>/netbox-enterprise.tgz first
+if ! aws s3 cp "s3://${installer_bucket}/netbox-enterprise.tgz" netbox-enterprise.tgz --only-show-errors; then
   # note: the channel segment in the url is ignored, only the server-side setting matters
   curl -f "https://app.enterprise.netboxlabs.com/embedded/netbox-enterprise/ignored" -H "Authorization: ${enterprise_license_id}" -o netbox-enterprise.tgz -s
   # cache it for the next build; best effort
-  aws s3 cp netbox-enterprise.tgz "s3://${bucket}/netbox-enterprise.tgz" --only-show-errors || true
+  aws s3 cp netbox-enterprise.tgz "s3://${installer_bucket}/netbox-enterprise.tgz" --only-show-errors || true
 fi
 
 tar zxvf netbox-enterprise.tgz

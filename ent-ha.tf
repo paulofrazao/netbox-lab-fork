@@ -73,7 +73,8 @@ resource "aws_instance" "ent_ha_node1" {
     config_yaml = templatefile("${path.module}/ent-ha-config.yaml.tpl", {
       admin_password = var.enterprise_admin_password
     })
-    bucket = aws_s3_bucket.files.id
+    bucket           = aws_s3_bucket.files.id
+    installer_bucket = local.installer_bucket
   })
   associate_public_ip_address = true
   iam_instance_profile        = aws_iam_instance_profile.ssm_instance_profile.name

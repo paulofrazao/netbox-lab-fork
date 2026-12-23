@@ -106,6 +106,7 @@ resource "aws_instance" "enterprise_instance" {
     proxy_url            = local.mitmproxy_proxy_url
     ca_cert_pem          = local.mitmproxy_ca_cert
     bucket               = aws_s3_bucket.files.id
+    installer_bucket     = local.installer_bucket
     enable_orb           = var.enable_orb
     enable_msft_dns_dhcp = var.enable_msft_dns_dhcp
     region               = data.aws_region.current.region

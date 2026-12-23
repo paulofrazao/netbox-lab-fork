@@ -8,6 +8,7 @@ resource "aws_instance" "enterprise_dr_instance" {
   user_data = templatefile("${path.module}/enterprise-dr.sh.tpl", {
     enterprise_license_id = var.enterprise_license_id
     bucket                = aws_s3_bucket.files.id
+    installer_bucket      = local.installer_bucket
     region                = data.aws_region.current.region
     access_key_id         = aws_iam_access_key.backup[0].id
     secret_access_key     = aws_iam_access_key.backup[0].secret
